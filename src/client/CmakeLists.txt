@@ -1,0 +1,17 @@
+add_library(
+    tcp_client
+    TcpClient.cpp
+    WinsockContext.cpp
+)
+
+target_include_directories(
+    tcp_client
+    PUBLIC
+        ${CMAKE_SOURCE_DIR}/include/client
+)
+
+target_link_libraries(
+    tcp_client
+    PUBLIC
+        PRIVATE ws2_32
+)
