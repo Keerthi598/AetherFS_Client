@@ -2,6 +2,7 @@
 #include "TcpClient.hpp"
 #include "ClientSession.hpp"
 #include <iostream>
+#include <bit>
 
 
 int main() {
@@ -13,15 +14,22 @@ int main() {
         return 0;
     }
 
-    TcpClient client{};
-    int retval = client.connectSock();
-    if (retval == -1) {
-        std::cout << "Fail\n" ;
-        return 0;
-    }
+    // TcpClient client{};
+    // int retval = client.connectSock();
+    // if (retval == -1) {
+    //     std::cout << "Fail\n" ;
+    //     return 0;
+    // }
+    // std::cout << "Attempting to send data...\n";
+    // client.sendData();
+    ClientSession sesh{};
+    sesh.uploadFile("");
 
-    std::cout << "Attempting to send data...\n";
-    client.sendData();
+    if (std::endian::native == std::endian::big)
+        std::cout << "Big Endian\n";
+    else if (std::endian::native == std::endian::little)
+        std::cout << "Little Endian\n";
+    
 
     return 0;
 }

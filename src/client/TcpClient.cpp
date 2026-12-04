@@ -13,8 +13,10 @@ int TcpClient::connectSock() {
     hints.ai_protocol = IPPROTO_TCP;
     
     int iResult = getaddrinfo(
-        "localhost",
-        "9800",
+        // "localhost",
+        // "9800",
+        "192.168.1.172",
+        "45000",
         &hints,
         &results
     );
@@ -108,15 +110,36 @@ void TcpClient::cleanup() {
     }
 }
 
-int TcpClient::sendData()
+int TcpClient::sendData(uint8_t* data, int length)
 {
-    const char *sendbuf = "this is a test";
-    int iResult = send(
-        connected_socket_,
-        sendbuf,
-        (int)strlen(sendbuf),
-        0
-    );
+    const char* dataBuffer = reinterpret_cast<const char*>(data);
+    int iResult = 1;
+    int totalSent = 0;
+
+    while (totalSent < length) {
+        iResult = send(
+            connected_socket_,
+            dataBuffer + totalSent,
+            length - totalSent,
+            0
+        );
+
+        if (iResult == SOCKET_ERROR || iResult == 0) {
+            return iResult;
+        }
+
+        totalSent += iResult;
+    }
+    // const char *sendbuf = "this is a test";
+    // int iResult = send(
+    //     connected_socket_,
+    //     sendbuf,
+    //     (int)strlen(sendbuf),
+    //     0
+    // );
+
+
+    std::cout << "[Tcp Client] Sent " << totalSent << " bytes\n";
 
     if (iResult == SOCKET_ERROR) {
         std::cout << "[TCP Client] Send Failed with error: " << WSAGetLastError() << "\n";

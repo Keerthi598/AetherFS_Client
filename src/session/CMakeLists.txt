@@ -13,4 +13,5 @@ target_link_libraries(
     client_session
     PUBLIC
         tcp_client   
+        protocol_lib
 )
